@@ -1,22 +1,108 @@
 
 const API_URL = "http://localhost:8081/api/v1";
 
-export async function obtenerProductos() {
-    const respuesta = await fetch(`${API_URL}/productos`);
+async function procesarRespuesta(respuesta) {
+    let datos = {};
 
-    if (!respuesta.ok) {
-        throw new Error("No se pudieron obtener los productos.");
+    try {
+        datos = await respuesta.json();
+    } catch {
+        datos = {};
     }
 
-    return respuesta.json();
+    if (!respuesta.ok) {
+        throw new Error(
+            datos.detail ||
+            datos.message ||
+            datos.error ||
+            `Error del servidor: ${respuesta.status}`
+        );
+    }
+
+    return datos;
 }
 
-export async function obtenerCategorias() {
-    const respuesta = await fetch(`${API_URL}/categorias`);
+function obtenerHeaders(token, incluirJson = false) {
+    const headers = {};
 
-    if (!respuesta.ok) {
-        throw new Error("No se pudieron obtener las categorías.");
+    if (incluirJson) {
+        headers["Content-Type"] = "application/json";
     }
 
-    return respuesta.json();
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    return headers;
+}
+
+// AUTENTICACIÓN
+
+export async function registrarUsuario(datos) {
+    const respuesta = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: obtenerHeaders(null, true),
+        body: JSON.stringify(datos)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function autenticarUsuario(datos) {
+    const respuesta = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: obtenerHeaders(null, true),
+        body: JSON.stringify(datos)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+// PRODUCTOS
+
+export async function obtenerProductos(token = null) {
+    const respuesta = await fetch(`${API_URL}/productos`, {
+        headers: obtenerHeaders(token)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function crearProducto(producto, token) {
+    const respuesta = await fetch(`${API_URL}/productos`, {
+        method: "POST",
+        headers: obtenerHeaders(token, true),
+        body: JSON.stringify(producto)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function actualizarProducto(id, producto, token) {
+    const respuesta = await fetch(`${API_URL}/productos/${id}`, {
+        method: "PUT",
+        headers: obtenerHeaders(token, true),
+        body: JSON.stringify(producto)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function eliminarProducto(id, token) {
+    const respuesta = await fetch(`${API_URL}/productos/${id}`, {
+        method: "DELETE",
+        headers: obtenerHeaders(token)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+// CATEGORÍAS
+
+export async function obtenerCategorias(token = null) {
+    const respuesta = await fetch(`${API_URL}/categorias`, {
+        headers: obtenerHeaders(token)
+    });
+
+    return procesarRespuesta(respuesta);
 }
