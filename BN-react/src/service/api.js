@@ -106,3 +106,52 @@ export async function obtenerCategorias(token = null) {
 
     return procesarRespuesta(respuesta);
 }
+
+export async function crearCategoria(categoria, token) {
+    const respuesta = await fetch(`${API_URL}/categorias`, {
+        method: "POST",
+        headers: obtenerHeaders(token, true),
+        body: JSON.stringify(categoria)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function actualizarCategoria(id, categoria, token) {
+    const respuesta = await fetch(`${API_URL}/categorias/${id}`, {
+        method: "PUT",
+        headers: obtenerHeaders(token, true),
+        body: JSON.stringify(categoria)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function eliminarCategoria(id, token) {
+    const respuesta = await fetch(`${API_URL}/categorias/${id}`, {
+        method: "DELETE",
+        headers: obtenerHeaders(token)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+// USUARIOS
+
+export async function obtenerUsuarios(token) {
+    const respuesta = await fetch(`${API_URL}/usuarios`, {
+        headers: obtenerHeaders(token)
+    });
+
+    return procesarRespuesta(respuesta);
+}
+
+export async function cambiarRolUsuario(id, rol, token) {
+    const respuesta = await fetch(`${API_URL}/usuarios/${id}/rol`, {
+        method: "PUT",
+        headers: obtenerHeaders(token, true),
+        body: JSON.stringify({ rol })
+    });
+
+    return procesarRespuesta(respuesta);
+}
