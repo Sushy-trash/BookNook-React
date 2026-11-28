@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { obtenerProductos, obtenerCategorias } from "../services/api";
+import { obtenerProductos, obtenerCategorias } from "../service/api";
 import "./Catalogo.css";
 import "./Producto.css";
 import Producto from "./Producto";
