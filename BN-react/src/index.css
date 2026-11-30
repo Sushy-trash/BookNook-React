@@ -1,6 +1,6 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
+  --text: #e6e3eb;
+  --text-h: #c8c8c9;
   --bg: #a7a7a7;
   --border: #818181;
   --code-bg: #818181;
@@ -32,9 +32,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #9ca3af;
+    --text: #e3e5e9;
     --text-h: #f3f4f6;
-    --bg: #16171d;
+    --bg: #bfc0c4;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
